@@ -1,0 +1,14 @@
+build/
+frames/*
+frames_test/
+frames_3d_test/
+frames_static/
+preview_frames/
+preview_test/
+preview_3d_test/
+__pycache__/
+*.pyc
+*.mp4
+*.gif
+
+!frames/.gitkeep
