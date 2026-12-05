@@ -32,7 +32,8 @@ PANEL = "#111827"
 BACKGROUND = "#07111f"
 DEFAULT_FPS = 60
 DEFAULT_SPEED = 1.0
-CHAPTER_COUNT = 5
+CAT_OPEN_SECONDS = 5.0
+CHAPTER_COUNT = 4
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -51,28 +52,23 @@ class SphereAnimationApp:
     state_intro_seconds = 5.0
     titles = (
         "1. Classical Condensation",
-        "2. Quantum Fussion",
+        "2. Quantum Fusion",
         "3. The State Machine",
         "4. Measurement according to our model",
-        "5. Gravity of the Phases of Information",
     )
     descriptions = (
         "Classical condensation is the phenomenon that describes how classical bodies are formed.\n"
-        "If a sufficient amount of information is condensed, a transition to the class occurs and a classical body is formed.",
+        "When the information content H of the joined parts exceeds the critical constant \u2135, the class changes\n"
+        "and a classical body is formed. Its entanglement with outside quantum systems is burst.",
         "This is the opposite concept, Quantum Fusion: the formation of smaller quantum bodies from a classical body.\n"
-        "If the information becomes small enough, the resulting parts undergo a class transition and become quantum.",
-        "State Machine and the 3 types of information states : orange - quantum,\n"
-        "red - semi-classical, blue- classical",
-        "The atom is in  a quantum phase of information and interacts with the classical environment through classical scanning,\n"
-        "but the two states are asymmetric with respect to the state machine. When the atom transitions to decay state 1\n"
-        "with respect to the information it gives to the environment in the scan, the cat dies. This transition in the\n"
-        "state machine creates a semiclassical state. Thus, when the scientist opens the box, what exists is either a\n"
-        "continuous scanning system of the non-decaying state 0 and a live cat, or a transition to the defined semiclassical\n"
-        "state 1 and the dead cat. For the scientist before the measurement, what exists inside the box is either a state\n"
-        "of the atom in ontological superposition, given the non-decaying information in the classical scan, and the cat is\n"
-        "alive, or a semiclassical decaying state and a dead cat. Therefore, for the scientist, superposition is epistemological in our model.",
-        "Partial violation of the equivalence principle: the classical phase possesses both active\n"
-        "and passive gravity. The quantum phase possesses only passive gravity.",
+        "When the information content H of each part falls below \u2135, the parts undergo a class transition and become quantum.",
+        "State Machine (observer) and the 3 types of information states: orange - quantum,\n"
+        "red - semi-classical, blue - classical. A classical body returns its expected value and is unchanged.\n"
+        "Measuring a quantum state dissipates the residual information S_k to the environment.",
+        "The atom is in the quantum class of information. The detector is a classical-class observer: when the atom decays,\n"
+        "the detector measures it at once, the atom becomes a semi-classical state |1>, and the poison is released.\n"
+        "The cat is a classical body and is never in a superposition of alive and dead. When the scientist opens the box,\n"
+        "the cat is alive or dead: the outcome was already decided when the detector measured the atom.",
     )
 
     def __init__(self, chapter: str, fps: int, speed: float = DEFAULT_SPEED, interactive: bool = True) -> None:
@@ -106,7 +102,6 @@ class SphereAnimationApp:
             MachineSphere(4.6, 2.2, 0.34, "small"),
         ]
         self.state_random_basis = random.choice(("A", "B"))
-        self.cat_outcomes: list[bool] = []
         self.cat_delay = 1.0
         self.cat_decay = False
         self.reset_cat_box()
@@ -144,7 +139,6 @@ class SphereAnimationApp:
             "cat": 3,
             "decay": 3,
             "box": 3,
-            "gravity": 4,
             "all": 0,
         }
         return names[name]
@@ -205,10 +199,8 @@ class SphereAnimationApp:
             self.draw_fission((self.frame % chapter_frames) / chapter_frames)
         elif self.chapter == 2:
             self.draw_state_machine()
-        elif self.chapter == 3:
-            self.draw_cat_box((self.frame % chapter_frames) / chapter_frames)
         else:
-            self.draw_gravity(self.frame / self.fps * 1.2)
+            self.draw_cat_box((self.frame % chapter_frames) / chapter_frames)
         self.draw_title()
         self.draw_description()
 
@@ -247,38 +239,12 @@ class SphereAnimationApp:
             zorder=30,
         )
 
-    def draw_gravity(self, seconds: float) -> None:
-        center = (5.0, 3.34)
-        self.draw_distortion_plane(center[0], 2.03, 6.2, 1.38, 0.52, phase=seconds * 0.4)
-        orbit_angle = seconds * 1.35
-        ox = center[0] + 2.15 * math.cos(orbit_angle)
-        oy = center[1] + 0.62 * math.sin(orbit_angle)
-        behind = math.sin(orbit_angle) < 0.0
-        if behind:
-            self.draw_sphere(ox, oy, 0.2, ORANGE, ORANGE_EDGE, alpha=0.72)
-        self.draw_sphere(center[0], center[1], 0.82, BLUE, BLUE_EDGE)
-        if not behind:
-            self.draw_sphere(ox, oy, 0.2, ORANGE, ORANGE_EDGE)
-        self.ax.plot(
-            [center[0] + 2.15 * math.cos(a) for a in np.linspace(0, 2 * math.pi, 120)],
-            [center[1] + 0.62 * math.sin(a) for a in np.linspace(0, 2 * math.pi, 120)],
-            color="#dbeafe",
-            alpha=0.22,
-            linewidth=1.0,
-        )
-        self.draw_equation_panel()
-
     def draw_condensation(self, progress: float) -> None:
         center = np.array([5.0, 3.28])
         settle = smoothstep(min(progress / 0.72, 1.0))
         angles = np.linspace(0, 2 * math.pi, 8, endpoint=False)
         ring = np.column_stack((5.0 + 2.65 * np.cos(angles), 3.28 + 1.65 * np.sin(angles)))
         positions = ring * (1.0 - settle) + center * settle
-        gravity = smoothstep((progress - 0.55) / 0.32)
-
-        if gravity > 0.02:
-            self.draw_distortion_plane(center[0], 1.95, 6.1, 1.35, 0.48 * gravity, phase=progress * 2.0)
-
         merge = smoothstep((progress - 0.48) / 0.28)
         for index, point in enumerate(positions):
             pulse = 0.03 * math.sin(progress * 28.0 + index)
@@ -292,12 +258,10 @@ class SphereAnimationApp:
 
     def draw_fission(self, progress: float) -> None:
         center = np.array([5.0, 3.25])
-        curve = 0.5
         color = BLUE
         edge = BLUE_EDGE
 
         if progress < 0.2:
-            self.draw_distortion_plane(center[0], 1.94, 6.0, 1.34, curve, phase=progress * 2.0)
             self.draw_sphere(center[0], center[1], 0.86, BLUE, BLUE_EDGE)
             self.draw_class_graph()
             return
@@ -314,17 +278,11 @@ class SphereAnimationApp:
             local = smoothstep((progress - 0.68) / 0.2)
             points = self.interpolate_groups(self.layout_points(4), self.layout_points(8), local)
             radius = 0.34 * (1.0 - local) + 0.24 * local
-            curve = 0.5 * (1.0 - 0.72 * local)
         else:
-            local = smoothstep((progress - 0.88) / 0.12)
             points = self.layout_points(8)
             radius = 0.24
-            curve = 0.14 * (1.0 - local)
             color = ORANGE
             edge = ORANGE_EDGE
-
-        if curve > 0.02:
-            self.draw_distortion_plane(center[0], 1.94, 6.0, 1.34, curve, phase=progress * 2.0)
 
         for point in points:
             self.draw_sphere(point[0], point[1], radius, color, edge)
@@ -338,7 +296,6 @@ class SphereAnimationApp:
             return
 
         large = self.machine_spheres[0]
-        self.draw_distortion_plane(large.x, 1.86, 5.1, 1.18, 0.47, phase=self.frame * 0.01)
         for sphere in self.machine_spheres:
             if sphere.kind == "large":
                 self.draw_sphere(sphere.x, sphere.y, sphere.radius, BLUE, BLUE_EDGE)
@@ -365,7 +322,6 @@ class SphereAnimationApp:
 
     def draw_state_machine_intro(self, elapsed: float) -> None:
         large = self.machine_spheres[0]
-        self.draw_distortion_plane(large.x, 1.86, 5.1, 1.18, 0.47, phase=self.frame * 0.01)
         self.draw_sphere(large.x, large.y, large.radius, BLUE, BLUE_EDGE)
 
         start = np.array([3.0, 3.25 + 0.32 * math.sin(elapsed * 5.8)])
@@ -490,32 +446,6 @@ class SphereAnimationApp:
         label = "shift" if self.click_flash_color == PURPLE else "click"
         self.ax.text(x, y + 0.62, label, color=INK, alpha=alpha, ha="center", fontsize=10, zorder=14)
 
-    def draw_equation_panel(self) -> None:
-        self.ax.add_patch(
-            Rectangle((0.58, 4.08), 4.25, 0.94, facecolor="#0b1220", edgecolor="#334155", linewidth=1.1, zorder=20)
-        )
-        self.ax.text(
-            2.7,
-            4.68,
-            r"$\nabla_\mu\left(T_c^{\mu\nu}+\langle T_q^{\mu\nu}\rangle\right)=0$",
-            color=INK,
-            fontsize=17,
-            ha="center",
-            va="center",
-            zorder=21,
-        )
-        self.ax.text(
-            2.7,
-            4.27,
-            "equation of conservation of momentum\nbetween bodies of different class",
-            color="#c9d5e8",
-            fontsize=8.3,
-            ha="center",
-            va="center",
-            linespacing=1.05,
-            zorder=21,
-        )
-
     def draw_class_graph(self) -> None:
         if self.class_graph is None:
             self.ax.text(7.3, 4.25, "class.png not found", color=MUTED, fontsize=9, ha="center", zorder=24)
@@ -549,11 +479,12 @@ class SphereAnimationApp:
     def draw_cat_box(self, progress: float) -> None:
         elapsed = progress * self.chapter_seconds
         decayed = self.cat_decay and elapsed >= self.cat_delay
-        opened = elapsed >= 5.0
+        opened = elapsed >= CAT_OPEN_SECONDS
         atom_state = "1" if decayed else "0"
 
         self.draw_glass_box(opened)
         self.draw_atom(5.0, 4.72, atom_state)
+        self.ax.text(5.0, 3.86, "atom, watched by a detector (classical-class observer)", color=MUTED, fontsize=8.5, ha="center", zorder=18)
         self.draw_poison_bottle(6.85, 2.1, broken=decayed)
         self.draw_box_cat(alive=not decayed, opened=opened, walk_phase=elapsed)
         if opened:
@@ -633,45 +564,6 @@ class SphereAnimationApp:
         self.ax.plot([x - 0.12, x - 0.28], [y, y - 0.48], color="#cbd5e1", linewidth=2.0, zorder=15)
         self.ax.plot([x + 0.12, x + 0.3], [y, y - 0.48], color="#cbd5e1", linewidth=2.0, zorder=15)
         self.ax.text(x, y - 0.72, "observes", color=INK, fontsize=10, ha="center", zorder=16)
-
-    def draw_distortion_plane(
-        self,
-        cx: float,
-        cy: float,
-        width: float,
-        height: float,
-        strength: float,
-        phase: float = 0.0,
-    ) -> None:
-        x_min = cx - width / 2
-        x_max = cx + width / 2
-        y_min = cy - height / 2
-        y_max = cy + height / 2
-        xs = np.linspace(x_min, x_max, 90)
-        sigma_x = width * 0.24
-
-        for y in np.linspace(y_min, y_max, 8):
-            row_weight = 0.72 + 0.28 * math.cos((y - cy) / height * math.pi)
-            depression = strength * row_weight * np.exp(-((xs - cx) ** 2) / (2 * sigma_x**2))
-            ripple = 0.03 * np.sin(xs * 3.5 + phase) * row_weight
-            ys = y - depression + ripple
-            self.ax.plot(xs, ys, color=GRID, linewidth=0.9, alpha=0.55, zorder=1)
-
-        ys_base = np.linspace(y_min, y_max, 80)
-        for x in np.linspace(x_min, x_max, 13):
-            lateral = 0.08 * strength * (x - cx) * np.exp(-((x - cx) ** 2) / (2 * sigma_x**2))
-            sigma_y = height * 0.75
-            dip = strength * np.exp(-((x - cx) ** 2) / (2 * sigma_x**2)) * np.exp(
-                -((ys_base - cy) ** 2) / (2 * sigma_y**2)
-            )
-            self.ax.plot(
-                np.full_like(ys_base, x) + lateral,
-                ys_base - dip,
-                color=GRID,
-                linewidth=0.75,
-                alpha=0.43,
-                zorder=1,
-            )
 
     def draw_sphere(
         self,
@@ -763,11 +655,10 @@ class SphereAnimationApp:
         ]
 
     def reset_cat_box(self) -> None:
-        if not self.cat_outcomes:
-            self.cat_outcomes = [False, True]
-            random.shuffle(self.cat_outcomes)
-        self.cat_delay = random.uniform(1.0, 5.0)
-        self.cat_decay = self.cat_outcomes.pop()
+        # Exponential decay: lifetime tau chosen so that P(decay before the box opens) = 1/2.
+        tau = CAT_OPEN_SECONDS / math.log(2.0)
+        self.cat_delay = random.expovariate(1.0 / tau)
+        self.cat_decay = self.cat_delay < CAT_OPEN_SECONDS
 
     def on_key(self, event) -> None:  # noqa: ANN001
         if event.key in ("right", "n"):
@@ -913,7 +804,6 @@ def export_snapshots(output: Path, fps: int) -> None:
         int(fps * 4.5),
         int(fps * 5.8),
         int(fps * 6.0),
-        int(fps * 1.5),
     )
     for chapter, frame in enumerate(frames):
         app.chapter = chapter
@@ -932,7 +822,6 @@ def main() -> None:
     parser.add_argument(
         "--chapter",
         choices=(
-            "gravity",
             "condensation",
             "fission",
             "fusion",

@@ -6,7 +6,7 @@ authors:
   - family-names: "Da Silva"
     given-names: "Paulo Felipe Santos"
     affiliation: "Independent researcher"
-version: "1.0.0"
+version: "2.0.0"
 license: MIT
 repository-code: "https://github.com/pfsantosdasilva/Possible-extension-of-Standard-Quantum-Mechanics-by-Da-Silva-P.F.S"
 keywords:
