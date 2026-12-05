@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these visualizations, please cite them and the paper they accompany."
+title: "Information-phase sphere animations for 'Possible extension of Standard Quantum Mechanics'"
+type: software
+authors:
+  - family-names: "Da Silva"
+    given-names: "Paulo Felipe Santos"
+    affiliation: "Independent researcher"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/pfsantosdasilva/Possible-extension-of-Standard-Quantum-Mechanics-by-Da-Silva-P.F.S"
+keywords:
+  - quantum measurement problem
+  - quantum-classical transition
+  - foundations of quantum mechanics
+references:
+  - type: article
+    title: "Possible extension of Standard Quantum Mechanics"
+    authors:
+      - family-names: "Da Silva"
+        given-names: "Paulo Felipe Santos"
+    year: 2026
+    doi: "10.5281/zenodo.24875291"
+    publisher:
+      name: "Zenodo"

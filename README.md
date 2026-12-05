@@ -1,5 +1,13 @@
 # information-phase-spheres
 
+Visualizations accompanying the paper
+
+> Da Silva, Paulo Felipe Santos (2026). *Possible extension of Standard Quantum Mechanics* (v1). Zenodo.
+> https://doi.org/10.5281/zenodo.24875291
+
+Author of the hypothesis and of this code: Paulo Felipe Santos Da Silva (independent researcher).
+These are illustrative animations of the concepts in the paper (v1). They are not quantitative simulations.
+
 The project now centers on five sphere-based information phase animations:
 
 1. `Classical Condensation`
@@ -87,3 +95,13 @@ python3 scripts/state_machine_animation.py
 ```
 
 They can also save GIF/MP4 output with `--save`.
+
+## How to cite
+
+Please cite the paper (DOI above). Citation metadata for this code is in `CITATION.cff`.
+
+## License
+
+- Code: MIT (see `LICENSE`).
+- Paper PDFs: CC BY 4.0.
+- OpenMoji images: CC BY-SA 4.0.
