@@ -6,7 +6,7 @@ Visualizations accompanying the paper
 > https://doi.org/10.5281/zenodo.24875291
 
 Author of the hypothesis and of this code: Paulo Felipe Santos Da Silva (independent researcher).
-These are illustrative animations of the concepts in the paper (v1). They are not quantitative simulations.
+These are illustrative animations of the concepts in the paper (v2). They are not quantitative simulations.
 
 Version 2 follows the revised hypothesis (v2). There are four sphere-based information-phase animations:
 
