@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these visualizations, please cite them and the paper they accompany."
-title: "Information-phase sphere animations for 'Possible extension of Standard Quantum Mechanics'"
+title: "Information-phase sphere animations for 'An information-class threshold for the quantum-classical transition'"
 type: software
 authors:
   - family-names: "Da Silva"
@@ -16,11 +16,12 @@ keywords:
   - foundations of quantum mechanics
 references:
   - type: article
-    title: "Possible extension of Standard Quantum Mechanics"
+    title: "An information-class threshold for the quantum-classical transition: A possible extension of standard quantum mechanics"
     authors:
       - family-names: "Da Silva"
         given-names: "Paulo Felipe Santos"
     year: 2026
-    doi: "10.5281/zenodo.24875291"
+    doi: "10.5281/zenodo.25426884"
     publisher:
       name: "Zenodo"
+    version: "v2"

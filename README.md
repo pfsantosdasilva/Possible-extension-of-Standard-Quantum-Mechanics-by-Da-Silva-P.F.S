@@ -2,8 +2,10 @@
 
 Visualizations accompanying the paper
 
-> Da Silva, Paulo Felipe Santos (2026). *Possible extension of Standard Quantum Mechanics* (v1). Zenodo.
-> https://doi.org/10.5281/zenodo.24875291
+> Da Silva, Paulo Felipe Santos (2026). *An information-class threshold for the quantum–classical transition:
+> A possible extension of standard quantum mechanics* (v2). Zenodo. https://doi.org/10.5281/zenodo.25426884
+>
+> Version 1 of the paper: https://doi.org/10.5281/zenodo.24875291
 
 Author of the hypothesis and of this code: Paulo Felipe Santos Da Silva (independent researcher).
 These are illustrative animations of the concepts in the paper (v2). They are not quantitative simulations.
