@@ -51,15 +51,16 @@ class SphereAnimationApp:
     chapter_seconds = 10
     state_intro_seconds = 5.0
     titles = (
-        "1. Classical Condensation",
+        "1. Classical Solidification",
         "2. Quantum Fusion",
         "3. The State Machine",
         "4. Measurement according to our model",
     )
     descriptions = (
-        "Classical condensation is the phenomenon that describes how classical bodies are formed.\n"
+        "Classical solidification is the phenomenon that describes how classical bodies are formed.\n"
         "When the information content H of the joined parts exceeds the critical constant \u2135, the class changes\n"
-        "and a classical body is formed. Its entanglement with outside quantum systems is burst.",
+        "and a classical body is formed. Solidification is itself a measurement: its entanglement with outside\n"
+        "quantum systems is burst.",
         "This is the opposite concept, Quantum Fusion: the formation of smaller quantum bodies from a classical body.\n"
         "When the information content H of each part falls below \u2135, the parts undergo a class transition and become quantum.",
         "State Machine (observer) and the 3 types of information states: orange - quantum,\n"
@@ -131,6 +132,7 @@ class SphereAnimationApp:
     @staticmethod
     def chapter_index(name: str) -> int:
         names = {
+            "solidification": 0,
             "condensation": 0,
             "fission": 1,
             "fusion": 1,
@@ -822,6 +824,7 @@ def main() -> None:
     parser.add_argument(
         "--chapter",
         choices=(
+            "solidification",
             "condensation",
             "fission",
             "fusion",

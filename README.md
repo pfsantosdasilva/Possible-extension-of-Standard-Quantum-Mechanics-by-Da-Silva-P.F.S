@@ -12,10 +12,11 @@ These are illustrative animations of the concepts in the paper (v2). They are no
 
 Version 2 follows the revised hypothesis (v2). There are four sphere-based information-phase animations:
 
-1. `Classical Condensation`
+1. `Classical Solidification`
    - Eight small orange (quantum) spheres converge and merge into one large blue (classical) sphere.
    - When the information content H of the joined parts exceeds the critical constant ℵ, the class changes and a
-     classical body is formed. Its entanglement with outside quantum systems is burst.
+     classical body is formed. Solidification is itself a measurement: its entanglement with outside quantum systems
+     is burst.
 2. `Quantum Fusion`
    - A large blue sphere splits into 2, then 4, then 8 parts.
    - When the information content of each part falls below ℵ, the parts become quantum (orange).
@@ -32,9 +33,10 @@ Version 2 follows the revised hypothesis (v2). There are four sphere-based infor
      superposition of alive and dead.
    - Each run is independent. The decay time is exponential, with a 50% chance of decay before the box opens.
 
-The class graph `class.png` shows C(H) = 1/(1 + exp[−ℶ(H − ℵ)]) with illustrative values of ℵ and ℶ. It also shows
-the window allowed by current data: H is about 44 nats for a 16 µg crystal put in a quantum superposition and about
-60 nats for a 100 g apple. Regenerate it with `python3 scripts/class_graph.py`.
+The class graph `class.png` shows the class P(H) = tanh[ℶ(H − ℵ)] of the paper (P = −1 quantum, P = +1 classical),
+with H in bits and illustrative values of ℵ and ℶ. It marks the experiments of Table 1 of the paper (C60, oligoporphyrins
+beyond 25 kDa, sodium clusters beyond 170 kDa), all quantum. They give the lower bound ℵ > 1.4 × 10⁶ bits; no
+experiment yet gives an upper bound. Regenerate it with `python3 scripts/class_graph.py`.
 
 Removed in v2: the gravity chapter (the "partial violation of the equivalence principle") and classical scanning.
 The original v1 prototype scripts are kept in `scripts/v1_prototypes/`.
@@ -61,7 +63,7 @@ keyboard shortcut.
 Open one chapter directly:
 
 ```bash
-python3 scripts/sphere_animations.py --chapter condensation
+python3 scripts/sphere_animations.py --chapter solidification
 python3 scripts/sphere_animations.py --chapter fusion
 python3 scripts/sphere_animations.py --chapter state
 python3 scripts/sphere_animations.py --chapter cat
